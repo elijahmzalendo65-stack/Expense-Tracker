@@ -1,5 +1,4 @@
 export type TransactionType = "income" | "expense"
-
 export type ExpenseCategory =
     | "Food"
     | "Transport"
@@ -12,7 +11,6 @@ export type ExpenseCategory =
     | "Salary"
     | "Business"
     | "Other"
-
     export interface Transaction {
         id: string
         title: string
@@ -24,5 +22,4 @@ export type ExpenseCategory =
         createdAt: string
         updatedAt: string
     }
-
     export type TransactionInput = Omit<Transaction, "id" | "createdAt" | "updatedAt">;

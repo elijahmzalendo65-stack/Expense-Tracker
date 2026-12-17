@@ -1,23 +1,18 @@
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
-
 import { X } from "lucide-react";
-
 import type {
     ExpenseCategory,
     Transaction,
     TransactionInput,
     TransactionType,
 } from "../types";
-
 import { getLocalDate } from "../utilis/date";
-
 interface TransactionFormProps {
     initialTransaction?: Transaction | null;
     onSubmit: (data: TransactionInput) => void;
     onClose: () => void;
 }
-
 const categories: ExpenseCategory[] = [
     "Food",
     "Transport",
@@ -31,7 +26,6 @@ const categories: ExpenseCategory[] = [
     "Business",
     "Other",
 ];
-
 export default function TransactionForm({
     initialTransaction,
     onSubmit,
@@ -44,7 +38,6 @@ export default function TransactionForm({
     const [date, setDate] = useState(getLocalDate());
     const [note, setNote] = useState("");
     const [error, setError] = useState("");
-
     useEffect(() => {
         if (initialTransaction) {
             setTitle(initialTransaction.title);
@@ -63,11 +56,9 @@ export default function TransactionForm({
         }
         setError("");
     }, [initialTransaction]);
-
     function handleSubmit(e: FormEvent<HTMLFormElement>) {
         e.preventDefault();
         const numericAmount = Number(amount);
-
         if (!title.trim()) {
             setError("Please enter a transaction title.");
             return;
@@ -88,13 +79,10 @@ export default function TransactionForm({
             date,
             note: note.trim(),
         });
-
         onClose();
 
     }
-
     const inputClass="w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm outline-none focus:border-indigo-500 foucs:ring-2 focus:ring-indigo-100";
-
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" 
         onMouseDown={(e) => {
@@ -114,18 +102,15 @@ export default function TransactionForm({
                             Record your financial activity.
                         </p>
                     </div>
-
                     <button onClick={onClose} aria-label="Close form" className="rounded-lg p-2 hover:bg-slate-100"> 
                         <X/>
                     </button>
                 </div>
-
                 <form onSubmit={handleSubmit} className="space-y-4">
                     <div>
                         <label className="mb-2 block text-sm font-medium">
                             Transaction Title
                         </label>
-
                         <input 
                             type="text" 
                             value={title} 
@@ -136,12 +121,10 @@ export default function TransactionForm({
                             required
                         />
                     </div>
-
                     <div>
                         <label className="mb-2 block text-sm font-medium">
                             Amount (KSh)
                         </label>
-
                         <input 
                             type="number" 
                             min="0.01"
@@ -153,23 +136,19 @@ export default function TransactionForm({
                             required
                         />
                     </div>
-
                     <div>
                         <label className="mb-2 block text-sm font-medium">
                             Transaction Type
                         </label>
-
                         <div className="grid grid-cols-2 gap-3">
                             <button type="button" onClick={() => { setType("income"); setCategory("Salary"); }} className={`rounded-xl border p-3 text-sm font-semibold ${type === "income" ? "border-green-500 bg-green-600 bg-green-50 text-green-700" : "border-slate-200 text-slate-600"}`}>
                                 Income
                             </button>
-
                             <button type="button" onClick={() => { setType("expense"); setCategory("Food"); }} className={`rounded-xl border p-3 font-semibold ${type === "expense" ? "border-red-600 bg-red-600 bg-red-50 text-red-700" : "border-slate-200 text-slate-600"}`}>
                                 Expense
                             </button>
                         </div>
                     </div>
-
                     <div>
                         <label className="mb-2 block text-sm font-medium">
                             Category
@@ -186,7 +165,6 @@ export default function TransactionForm({
                             ))}
                         </select>
                     </div>
-
                     <div>
                         <label className="mb-2 block text-sm font-medium">
                             Date
@@ -199,7 +177,6 @@ export default function TransactionForm({
                             required
                         />
                     </div>
-
                     <div>
                         <label className="mb-2 block text-sm font-medium">
                             Note (Optional)
@@ -213,13 +190,11 @@ export default function TransactionForm({
                             className={`${inputClass}`}
                         />
                     </div>
-
                     {error && (
                         <p role="alert" className="text-sm text-red-600">
                             {error}
                         </p>
                     )}
-
                     <div className="flex justify-end gap-3 pt-3">
                         <button type="button" onClick={onClose} className="rounded-xl border border-slate-200 px-5 py-3 text-sm font-semibold text-white hover:bg-indigo-700">
                             Cancel

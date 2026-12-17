@@ -30,7 +30,6 @@ const categories: (ExpenseCategory | "all")[] = [
     "Business",
     "Other",
 ];
-
 export default function TransactionFilters({
     search,
     setSearch,
@@ -49,7 +48,6 @@ export default function TransactionFilters({
     if (month !== "all" && !monthOptions.includes(month)) {
         monthOptions.push(month);
     }
-
     return (
        <div className="ronded-xl border border-slate-200 bg-white p-4">
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-4">
@@ -62,7 +60,6 @@ export default function TransactionFilters({
                 className="w-full rounded-xl border border-slate-200 py-3 pl-10 pr-3 text-sm outline-none focus:border-indigo-500"
                 />
             </div>
-
             <select 
             value={type}
             onChange={(e) => setType(e.target.value as TransactionType | "all")} 
@@ -72,20 +69,17 @@ export default function TransactionFilters({
                 <option value="Income">Income</option>
                 <option value="Expense">Expense</option>
             </select>
-
             <select
             value={category}
             onChange={(e) => setCategory(e.target.value as ExpenseCategory | "all")}
             className="rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm"
             >
                 <option value="all">All Categories</option>
-
                 {categories.slice(0, -1).map((item) =>
                 (
                     <option key={item} value={item}>{item}</option>
                 ))}
             </select>
-
             <select
             value={month}
             onChange={(e) => setMonth(e.target.value)}

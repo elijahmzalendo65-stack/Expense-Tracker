@@ -1,39 +1,31 @@
-
 import { useMemo, useState } from "react";
-
 import {
   Wallet,
   TrendingUp,
   TrendingDown,
   PiggyBank,
 } from "lucide-react";
-
 import Header from "./components/Header";
 import SummaryCard from "./components/SummaryCard";
 import TransactionForm from "./components/TransactionForm";
 import TransactionFilters from "./components/TransactionFilters";
 import ExpenseChart from "./components/ExpenseChart";
-
 import { useTransactions } from "./hooks/useTransactions";
-
 import type {
   ExpenseCategory,
   Transaction,
   TransactionInput,
   TransactionType,
 } from "./types";
-
 const formatCurrency = (amount: number) =>
   new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: "USD",
   }).format(amount);
-
 function getCurrentMonth() {
   const now = new Date();
   return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
 }
-
 function TransactionList({
   transactions,
   onEdit,
@@ -50,7 +42,6 @@ function TransactionList({
       </p>
     );
   }
-
   return (
     <ul className="divide-y divide-slate-200 rounded-lg border border-slate-200 bg-white">
       {transactions.map((transaction) => (
@@ -96,7 +87,6 @@ function TransactionList({
     </ul>
   );
 }
-
 export default function App() {
   const {
     transactions,
@@ -104,32 +94,23 @@ export default function App() {
     updateTransaction,
     deleteTransaction,
   } = useTransactions();
-
   const [showForm, setShowForm] = useState(false);
-
   const [editingTransaction, setEditingTransaction] =
     useState<Transaction | null>(null);
-
   const [search, setSearch] = useState("");
-
   const [category, setCategory] =
     useState<ExpenseCategory | "all">("all");
-
   const [type, setType] =
     useState<TransactionType | "all">("all");
-
   const [month, setMonth] = useState(getCurrentMonth());
-
   // Calculate financial statistics.
   const statistics = useMemo(() => {
     const income = transactions
       .filter((item) => item.type === "income")
       .reduce((total, item) => total + item.amount, 0);
-
     const expenses = transactions
       .filter((item) => item.type === "expense")
       .reduce((total, item) => total + item.amount, 0);
-
     const monthlyExpenses = transactions
       .filter(
         (item) =>
@@ -137,7 +118,6 @@ export default function App() {
           item.date.startsWith(getCurrentMonth())
       )
       .reduce((total, item) => total + item.amount, 0);
-
     return {
       income,
       expenses,
@@ -145,7 +125,6 @@ export default function App() {
       monthlyExpenses,
     };
   }, [transactions]);
-
   // Apply search, category, type and month filters.
   const filteredTransactions = useMemo(() => {
     return transactions
@@ -157,17 +136,13 @@ export default function App() {
           transaction.note
             .toLowerCase()
             .includes(search.toLowerCase().trim());
-
         const matchesCategory =
           category === "all" ||
           transaction.category === category;
-
         const matchesType =
           type === "all" || transaction.type === type;
-
         const matchesMonth =
           !month || transaction.date.startsWith(month);
-
         return (
           matchesSearch &&
           matchesCategory &&
@@ -177,39 +152,32 @@ export default function App() {
       })
       .sort((a, b) => b.date.localeCompare(a.date));
   }, [transactions, search, category, type, month]);
-
   function handleAddTransaction() {
     setEditingTransaction(null);
     setShowForm(true);
   }
-
   function handleEditTransaction(transaction: Transaction) {
     setEditingTransaction(transaction);
     setShowForm(true);
   }
-
   function handleFormSubmit(data: TransactionInput) {
     if (editingTransaction) {
       updateTransaction(editingTransaction.id, data);
     } else {
       addTransaction(data);
     }
-
     setEditingTransaction(null);
   }
-
   function closeForm() {
     setShowForm(false);
     setEditingTransaction(null);
   }
-
   // Export all transactions as a CSV file.
   function handleExport() {
     if (transactions.length === 0) {
       window.alert("There are no transactions to export.");
       return;
     }
-
     const headers = [
       "Title",
       "Amount",
@@ -218,7 +186,6 @@ export default function App() {
       "Date",
       "Note",
     ];
-
     const rows = transactions.map((item) => [
       item.title,
       item.amount,
@@ -227,62 +194,48 @@ export default function App() {
       item.date,
       item.note,
     ]);
-
     function escapeCSV(value: string | number) {
       const text = String(value).replace(/"/g, '""');
       return `"${text}"`;
     }
-
     const csvContent = [
       headers.map(escapeCSV).join(","),
       ...rows.map((row) => row.map(escapeCSV).join(",")),
     ].join("\n");
-
     const blob = new Blob(
       ["\uFEFF" + csvContent],
       { type: "text/csv;charset=utf-8;" }
     );
-
     const url = URL.createObjectURL(blob);
-
     const link = document.createElement("a");
     link.href = url;
     link.download = "spendwise-transactions.csv";
-
     document.body.appendChild(link);
     link.click();
     link.remove();
-
     URL.revokeObjectURL(url);
   }
-
   return (
     <div className="min-h-screen bg-slate-50">
       <Header
         onAddTransaction={handleAddTransaction}
         onExport={handleExport}
       />
-
       <main className="mx-auto max-w-7xl px-4 py-8">
-
         {/* Dashboard introduction */}
         <section className="mb-8">
           <p className="text-sm font-semibold uppercase tracking-wider text-indigo-600">
             Financial Overview
           </p>
-
           <h2 className="mt-2 text-2xl font-bold text-slate-900 sm:text-3xl">
             Your Money Dashboard
           </h2>
-
           <p className="mt-2 text-sm text-slate-500">
             Track your income, expenses and financial balance.
           </p>
         </section>
-
         {/* Financial summary cards */}
         <section className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-
           <SummaryCard
             title="Total Balance"
             amount={statistics.balance}
@@ -290,7 +243,6 @@ export default function App() {
             description="Income minus expenses"
             formatter={formatCurrency}
           />
-
           <SummaryCard
             title="Total Income"
             amount={statistics.income}
@@ -298,7 +250,6 @@ export default function App() {
             description="All recorded income"
             formatter={formatCurrency}
           />
-
           <SummaryCard
             title="Total Expenses"
             amount={statistics.expenses}
@@ -306,7 +257,6 @@ export default function App() {
             description="All recorded expenses"
             formatter={formatCurrency}
           />
-
           <SummaryCard
             title="This Month's Expenses"
             amount={statistics.monthlyExpenses}
@@ -314,26 +264,21 @@ export default function App() {
             description="Expenses recorded this month"
             formatter={formatCurrency}
           />
-
         </section>
-
         {/* Expense chart */}
         <section className="mb-8">
           <ExpenseChart transactions={filteredTransactions} />
         </section>
-
         {/* Transaction section */}
         <section>
           <div className="mb-5">
             <h2 className="text-xl font-bold text-slate-900">
               Recent Transactions
             </h2>
-
             <p className="mt-1 text-sm text-slate-500">
               View and manage your financial records.
             </p>
           </div>
-
           <div className="mb-5">
             <TransactionFilters
               search={search}
@@ -346,12 +291,10 @@ export default function App() {
               setMonth={setMonth}
             />
           </div>
-
           <div className="mb-3 flex items-center justify-between">
             <p className="text-sm font-medium text-slate-500">
               {filteredTransactions.length} transactions found
             </p>
-
             <button
               onClick={() => {
                 setSearch("");
@@ -364,31 +307,25 @@ export default function App() {
               Clear filters
             </button>
           </div>
-
           <TransactionList
             transactions={filteredTransactions}
             onEdit={handleEditTransaction}
             onDelete={deleteTransaction}
           />
         </section>
-
       </main>
-
       {/* Footer */}
       <footer className="mt-16 border-t border-slate-200 bg-white px-4 py-8 text-center">
         <h3 className="font-bold text-slate-800">
           SpendWise
         </h3>
-
         <p className="mt-2 text-sm text-slate-500">
           Take control of your finances, one transaction at a time.
         </p>
-
         <p className="mt-2 text-xs text-slate-400">
           © {new Date().getFullYear()} SpendWise. Learning project.
         </p>
       </footer>
-
       {/* Add/Edit transaction modal */}
       {showForm && (
         <TransactionForm
@@ -397,7 +334,6 @@ export default function App() {
           onClose={closeForm}
         />
       )}
-
     </div>
   );
 }

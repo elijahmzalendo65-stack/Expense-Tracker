@@ -1,7 +1,5 @@
 import type {Transaction} from "../types";
-
 const STORAGE_KEY = "spenwise_transactions";
-
 export function getTransactionsFromStorage(): Transaction[] {
     try{
         const saved = localStorage.getItem(STORAGE_KEY);
@@ -13,7 +11,6 @@ export function getTransactionsFromStorage(): Transaction[] {
         return [];
     }
 }
-
 export function saveTransactions(transactions: Transaction[] ): void {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(transactions));
 

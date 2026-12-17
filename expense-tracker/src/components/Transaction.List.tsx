@@ -1,4 +1,3 @@
-
 import {
     ArrowDownCircle,
     ArrowUpCircle,
@@ -6,23 +5,18 @@ import {
     Trash2,
     Receipt,
 } from "lucide-react";
-
 import type { Transaction } from "../types";
-
 import { formatCurrency } from "../utilis/currency";
 import { formatDate } from "../utilis/date";
-
 interface TransactionListProps {
     transactions: Transaction[];
     onEdit: (transaction: Transaction) => void;
     onDelete: (id: string) => void;
 }
-
 export default function TransactionList ({
     transactions,
     onEdit,
     onDelete,
-
 }: TransactionListProps) {
     if (transactions.length === 0 ) {
         return (
@@ -37,7 +31,6 @@ export default function TransactionList ({
             </div>
         );
     }
-
     return (
         <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
             <div className="hidden grid-cols-5 gap-4 border-b bg-slate-50 px-5 py-4 text-xs font-semibold uppercase tracking-wide text-slate-500 md:grid">
@@ -46,11 +39,9 @@ export default function TransactionList ({
                 <span>Date</span>
                 <span className="text-right">Amount</span>
             </div>
-
             <div className="divide-y divide-slate-100">
                 {transactions.map((transaction) => {
                     const isIncome = transaction.type === "income";
-
                     return (
                         <div key={transaction.id} className="grid grid-clos-1 gap-3 px-5 py-4 transition hover:bg-slate-50 md:grid-cols-5 md:items-center md:gap-4">
                             <div className="flex min-w-0 items-center gap-3 mid:col-span-2">
@@ -61,7 +52,6 @@ export default function TransactionList ({
                                         <ArrowUpCircle size={22} />
                                     )}
                                 </div>
-                                
                                 <div className="min-w-0">
                                     <h3 className="truncate font-semibold text-slate-800">
                                         {transaction.title}
@@ -71,22 +61,18 @@ export default function TransactionList ({
                                     </p>
                                 </div>
                             </div>
-
                             <div>
                                 <span className="inline-block rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">
                                     {transaction.category}
                                 </span>
                             </div>
-
                             <p className="text-sm text-slate-500">
                                 {formatDate(transaction.date)}
                             </p>
-
                             <div className="flex items-center justify-between gap-3 md:justify-end">
                                 <span className={'font-bold  ${ isIncome ? "text-green-600" : "text-red-600"}'}>
                                     {isIncome ? "+" : "-"}{formatCurrency(transaction.amount)}
                                 </span>
-
                                 <div className="flex gap-1">
                                     <button onClick={() => onEdit(transaction)} aria-label="Edit transaction" className="rounded-lg p-2 text-slate-500 hover:big-indigo-50 hover:text-indigo-600">
                                         <Pencil size={17}/>
@@ -105,7 +91,7 @@ export default function TransactionList ({
                                 </div>
                             </div>
                         </div>
-                    )
+                    );
                 })}
             </div>
         </div>

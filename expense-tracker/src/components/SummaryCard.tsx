@@ -1,5 +1,4 @@
 import type {  LucideIcon } from "lucide-react"
-
 interface SummaryCardProps {
     title: string;
     amount: number;
@@ -7,7 +6,6 @@ interface SummaryCardProps {
     description: string;
     formatter: (amount: number) => string;
 }
-
 export default function SummaryCard({
      title,
      amount,
@@ -26,7 +24,6 @@ export default function SummaryCard({
                         {formatter(amount)}
                     </h3>
                 </div>
-
                 <div className='rounded-xl p-3 ${color}'>
                     <Icon size={23}/>    
                 </div>
